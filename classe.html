@@ -527,7 +527,7 @@ function standings(podium=false){
  const effects=podium&&best>0?'<div class="sparks" aria-hidden="true">'+Array.from({length:18},(_,i)=>'<i style="--x:'+Math.round(140*Math.cos(i*Math.PI/9))+'px;--y:'+Math.round(105*Math.sin(i*Math.PI/9))+'px;--h:'+20*i+'"></i>').join('')+'</div>':'';
  return '<section class="'+(podium?'podium':'league')+'">'+effects+'<h2>'+(podium?winner:'Classement du championnat')+'</h2><p>'+marked+' question'+(marked===1?'':'s')+' corrigée'+(marked===1?'':'s')+' · 1 point par bonne réponse</p><ol class="ranks">'+ranked.map((t,i)=>'<li><span>'+ (ranked.findIndex(a=>a.points===t.points)+1) +'. Îlot '+(t.id+1)+'</span> <b>'+t.points+' pts</b></li>').join('')+'</ol>'+'</section>';
 }
-const tracks={opening:['xw7Z3wUV2CU','Hymne de la Ligue des champions'],win:['04854XqcfCY','Queen · We Are the Champions']};
+const tracks={opening:['Kro7647lIV8','Hymne de la Ligue des champions · piano, Jane'],win:['04854XqcfCY','Queen · We Are the Champions']};
 const soundKey='boulanger.lexique.muet';
 let muted=false, cue=null;
 try { muted=localStorage.getItem(soundKey)==='1'; } catch {}
