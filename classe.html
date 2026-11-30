@@ -2,7 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Classe entière · Boulanger Évreux · 1MCVA</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#262723;background:#f8f6f1;font:17px/1.48 system-ui,sans-serif}header,main{width:min(1200px,94%);margin:auto}header{padding:18px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #e4dacf}.brand{font-weight:800;color:#ae3b09}a{color:#943509}main{padding:24px 0 60px}h1,h2,h3,p{margin:0 0 .6em}h1{font-size:clamp(2rem,4.6vw,3.7rem);line-height:1.07;letter-spacing:-.045em}h2{font-size:1.55rem;line-height:1.2}.lead{font-size:1.25rem;max-width:74ch}.panel,article{background:white;border:1px solid #dedbd2;border-radius:16px;padding:clamp(16px,2vw,26px);margin:14px 0}.band{border-top:6px solid #ef641c}.actions,nav,.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:12px}.cards article{margin:0}.cards h3{color:#81320e}.tag{font-weight:750;color:#a33b0b}.small{font-size:.92rem}.clock{font:800 clamp(2rem,5vw,4rem)/1 monospace;color:#7f3614}.hint,details{padding:12px;background:#fff4e8;border-radius:8px;margin:8px 0}summary{cursor:pointer;font-weight:650}button,select,input,textarea{font:inherit}button,select,input:not([type=checkbox]),textarea{padding:9px 12px;border:1px solid #a99b8e;border-radius:8px;background:white;color:inherit}button{font-weight:650;cursor:pointer}button:hover{border-color:#af430f;background:#fff3e4}button.primary,button[aria-pressed=true]{background:#963607;color:white;border-color:#963607}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #13677b;outline-offset:2px}textarea{display:block;width:100%;height:6em}label{display:inline-block}input[type=checkbox]{width:1.1em;height:1.1em}button:disabled{opacity:.52;cursor:default}table{border-collapse:collapse;width:100%;background:white}th,td{text-align:left;border-bottom:1px solid #e6ddd2;padding:8px}.wrap{overflow:auto}.status{font-weight:650;color:#79300c}.stage{font-size:clamp(1.12rem,1.7vw,1.5rem)}.stage table{font-size:1em}.stage h3{font-size:1.12em}.stepnav{position:sticky;top:0;background:#f8f6f1;padding:7px 0;z-index:1}.night{background:#203631;color:white;border-radius:16px;padding:20px}.night h2{color:#ffe2c1}.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}.choice{border:1px solid #dacfc3;padding:12px;border-radius:10px}.choice strong{color:#a23a09}.muted{color:#55564e}[hidden]{display:none!important}@media(max-width:640px){.choices{grid-template-columns:1fr}header{align-items:flex-start}.stepnav{position:static}.stage{font-size:1.05rem}}
-.wheelbox{display:flex;align-items:center;gap:15px;margin-right:18px}.wheel{border:3px solid white;outline:1px solid #c3a793;border-radius:100%;width:55px;height:55px;display:grid;place-items:center;color:white;background:conic-gradient(#af4215 0 20%,#275c52 20% 40%,#bc633b 40% 60%,#5b504a 60% 80%,#9a3545 80%);font-size:24px}.spinning{animation:spin .7s ease-out}@keyframes spin{to{transform:rotate(700deg)}}@media(prefers-reduced-motion:reduce){.spinning{animation:none}}</style></head><body><header><span class="brand">Boulanger · Évreux</span><span>1MCVA · Classe entière</span><a href="index.html#accueil">Accueil</a></header><main id="app"></main>
+.wheelbox{display:flex;align-items:center;gap:15px;margin-right:18px}.wheel{border:3px solid white;outline:1px solid #c3a793;border-radius:100%;width:55px;height:55px;display:grid;place-items:center;color:white;background:conic-gradient(#af4215 0 20%,#275c52 20% 40%,#bc633b 40% 60%,#5b504a 60% 80%,#9a3545 80%);font-size:24px}.spinning{animation:spin .7s ease-out}@keyframes spin{to{transform:rotate(700deg)}}@media(prefers-reduced-motion:reduce){.spinning{animation:none}}.scores{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.scores>div{flex:1;min-width:84px;text-align:center;padding:.5rem;color:#263e35;background:#eef4ee;border-radius:8px}.scores strong{font-size:1.15em}</style></head><body><header><span class="brand">Boulanger · Évreux</span><span>1MCVA · Classe entière</span><a href="index.html#accueil">Accueil</a></header><main id="app"></main>
 <script>
 'use strict';
 const app=document.getElementById('app');
@@ -16,16 +16,411 @@ const cases=[
  ['M. Juinel au SAV','p. 111, 114 et 266','Reformulez le problème et jouez la prise en charge de son appareil photo.','Entretien SAV · annexe 5','Le client rappelle qu’il a déjà changé de chargeur.','Repérez les deux essais déjà effectués.','Quelles précisions restent utiles pour la prise en charge ?','Accueillir une réclamation commence par l’écoute et la reformulation. Vérifiez les faits, proposez une suite réalisable et expliquez comment le client sera tenu informé.'],
  ['M. Maurice · Intersport','p. 117–118 et 288','Croisez dates, usage et conditions de retour. Proposez une suite et une question de satisfaction.','Réponse justifiée et question orale','Le client explique que ses chaussures lui font mal. Que devez-vous préciser ?','Comparez la date d’achat et celle de la visite.','Distinguez le changement d’avis et un éventuel problème produit à examiner.','Une question neutre laisse le client libre de son appréciation. Demandez par exemple comment il a vécu la prise en charge.']
 ];
-const quiz=[
- ['Une fiche indique « en acheminement, livraison estimée demain ». Quelle phrase reprend exactement les faits ?',['Votre colis a quitté le dépôt, le créneau de demain est réservé.','Votre colis est en route. Le transporteur prévoit une livraison demain.','Votre livraison est confirmée pour demain, l’heure reste à préciser.','Votre colis est arrivé à l’agence locale pour une distribution demain.'],1,'Le statut confirme le trajet. La date reste une estimation.'],
- ['Un client demande un changement d’adresse après expédition. Que pouvez-vous lui annoncer dès maintenant ?',['La nouvelle adresse sera prise en compte à la prochaine mise à jour.','Le colis arrivera à l’adresse initiale et pourra ensuite être transféré.','Le transporteur vous contactera pour choisir une nouvelle adresse.','Je vérifie auprès du transporteur si la modification est encore possible et je vous rappelle.'],3,'L’expédition est confirmée. La faisabilité de la modification reste à vérifier.']
+// In each item the first choice is correct. startGame redistributes the choices for projection.
+const topics = [
+ {
+  "theme": "Suivi de commande",
+  "target": "cours-lune",
+  "items": [
+   [
+    "« En acheminement » apparaît ce matin. Quel événement est attesté ?",
+    [
+     "Le colis est en cours de transport.",
+     "Le colis est disponible au retrait.",
+     "Le client a reçu le colis.",
+     "Un créneau de livraison est réservé."
+    ],
+    "Le statut décrit l’étape atteinte. La réception et la mise à disposition correspondent à d’autres étapes."
+   ],
+   [
+    "Le transporteur écrit « livraison estimée vendredi ». Quelle phrase adresser au client ?",
+    [
+     "« Le transporteur prévoit vendredi et doit encore confirmer. »",
+     "« Votre créneau du vendredi est réservé. »",
+     "« La livraison de vendredi est confirmée, l’heure reste à préciser. »",
+     "« Vendredi correspond à la date limite contractuelle. »"
+    ],
+    "Une estimation est une prévision. Une confirmation suppose une information supplémentaire."
+   ],
+   [
+    "M. Lune donne 448PT2. Quelle donnée faut-il rapprocher de cette référence pour lui répondre ?",
+    [
+     "Le dernier événement daté de cette commande.",
+     "Le délai moyen des commandes du magasin.",
+     "La date de mise en vente du produit.",
+     "Le délai constaté chez le même client la dernière fois."
+    ],
+    "Le numéro de commande relie la demande au bon dossier. Le dernier événement décrit son avancement réel."
+   ],
+   [
+    "Le suivi affiche « étiquette créée ». Quel message respecte cette information ?",
+    [
+     "« L’envoi est préparé. Je vérifie la prise en charge. »",
+     "« Votre colis est sorti de notre entrepôt. »",
+     "« Le transporteur a déjà scanné le colis en transit. »",
+     "« Le colis attend votre passage au point de retrait. »"
+    ],
+    "Créer une étiquette produit un document. Le premier scan de prise en charge apporte une autre preuve."
+   ],
+   [
+    "Deux notes se contredisent : « expédié » hier, « anomalie de transport » ce matin. Que transmettre ?",
+    [
+     "Le dernier incident connu et la vérification en cours.",
+     "Le premier statut, établi avant l’incident.",
+     "La date initiale de livraison comme nouvel engagement.",
+     "La perte définitive, déduite de l’anomalie."
+    ],
+    "Un horodatage permet de remettre les événements en ordre. Une anomalie doit être qualifiée avant de conclure à une perte."
+   ],
+   [
+    "Quel renseignement appartient au CRM de relation client ?",
+    [
+     "L’historique des échanges liés à la commande.",
+     "Le plan d’implantation du rayon électroménager.",
+     "La fiche technique commune à tous les appareils du modèle.",
+     "Le calendrier général des promotions nationales."
+    ],
+    "Le CRM garde la trace de la relation avec un client. Cette trace évite de lui faire répéter sa demande."
+   ]
+  ]
+ },
+ {
+  "theme": "Appel et méthode CROC",
+  "target": "cours-trin",
+  "items": [
+   [
+    "Vous rappelez Mme Trin. Quelle phrase correspond au Contact dans CROC ?",
+    [
+     "« Bonjour, ici le service client Boulanger. Suis-je bien en ligne avec Mme Trin ? »",
+     "« Je vous rappelle au sujet de votre demande concernant la livraison du lit. »",
+     "« Puis-je vérifier avec vous l’adresse à transmettre au transporteur ? »",
+     "« Nous convenons donc que je vous rappelle dès sa réponse. »"
+    ],
+    "Le contact sert à se présenter et à identifier l’interlocuteur. Le motif vient ensuite."
+   ],
+   [
+    "« Je vous rappelle au sujet du changement d’adresse demandé hier. » Quelle étape de CROC entendez-vous ?",
+    [
+     "La raison de l’appel.",
+     "Le contact initial.",
+     "L’objectif à atteindre.",
+     "La conclusion de l’échange."
+    ],
+    "La raison explique ce qui déclenche l’appel. L’objectif désigne ce que l’on veut obtenir pendant cet échange."
+   ],
+   [
+    "Quel objectif opérationnel fixer avant de rappeler Mme Trin ?",
+    [
+     "Vérifier les coordonnées utiles et convenir de la suite.",
+     "Signaler qu’une demande de modification a été reçue.",
+     "Se présenter au nom du service client d’Évreux.",
+     "Remercier la cliente d’avoir pris le temps de répondre."
+    ],
+    "L’objectif est le résultat concret recherché. Annoncer le motif, se présenter et saluer remplissent d’autres fonctions."
+   ],
+   [
+    "Vous terminez le rappel de Mme Trin. Quelle conclusion permet un suivi ?",
+    [
+     "« Je vérifie auprès du transporteur et je vous rappelle cet après-midi, même si j’attends sa réponse. »",
+     "« Votre demande portait donc sur un changement d’adresse. »",
+     "« Je comprends que ce lit est destiné à votre fille. »",
+     "« Le statut actuellement affiché est bien “expédié”. »"
+    ],
+    "La conclusion récapitule l’action convenue, son responsable et le prochain contact."
+   ],
+   [
+    "Mme Trin demande deux choses. Quelle reformulation couvre sa demande ?",
+    [
+     "« Vous voulez situer le lit et savoir si sa livraison peut être redirigée chez votre fille. »",
+     "« Vous souhaitez surtout obtenir la date à laquelle votre fille recevra le lit. »",
+     "« Vous souhaitez annuler la première livraison pour commander à une autre adresse. »",
+     "« Vous voulez connaître les horaires auxquels le transporteur peut vous rappeler. »"
+    ],
+    "Reformuler consiste à reprendre les deux besoins exprimés sans décider à la place de la cliente."
+   ],
+   [
+    "Un lit est déjà expédié. Quel engagement dépend effectivement du conseiller ?",
+    [
+     "Contacter le transporteur et rendre compte de sa réponse.",
+     "Garantir la modification avant la tournée du livreur.",
+     "Confirmer immédiatement une seconde présentation sans frais.",
+     "Attribuer un nouveau créneau à la destinataire."
+    ],
+    "Le conseiller maîtrise sa démarche et son rappel. Le transporteur doit confirmer les possibilités de modification."
+   ]
+  ]
+ },
+ {
+  "theme": "Retrait et relance",
+  "target": "cours-relances",
+  "items": [
+   [
+    "Un colis est commandé le 10 juillet et disponible le 18 juillet. Dans ce scénario, quand commence le délai de retrait ?",
+    [
+     "Le 18 juillet, à la mise à disposition.",
+     "Le 10 juillet, à la commande.",
+     "Au moment où le client lit son SMS.",
+     "À la date du premier rappel téléphonique."
+    ],
+    "La mise à disposition signifie que le colis peut être retiré. Elle déclenche ici le délai de trois mois."
+   ],
+   [
+    "Au 16 octobre, quel dossier correspond à la consigne « relancer à trois jours de l’échéance ou moins » ?",
+    [
+     "Colis disponible, retrait jusqu’au 18 octobre.",
+     "Commande passée le 18 juillet, toujours en acheminement.",
+     "Colis disponible, retrait jusqu’au 18 novembre.",
+     "Colis retourné hier après expiration du délai."
+    ],
+    "Il faut vérifier à la fois la disponibilité et l’échéance. La seule ancienneté de la commande ne suffit pas."
+   ],
+   [
+    "Le client préfère le SMS. Quelle relance lui permet d’agir dès la lecture ?",
+    [
+     "« Votre colis 4BT54 vous attend à la plateforme Boulanger. Retrait possible jusqu’au 18 octobre. »",
+     "« Le suivi de votre commande a changé. Consultez votre messagerie pour connaître les modalités. »",
+     "« Votre colis est disponible. Contactez le service client pour convenir des prochaines étapes. »",
+     "« Votre commande est confirmée. Nous vous avertirons de sa prochaine mise à jour. »"
+    ],
+    "Une relance utile indique le colis, le lieu et la date limite. Le client sait quelle action effectuer."
+   ],
+   [
+    "Le colis est encore en acheminement. Pourquoi écarter la relance de retrait ?",
+    [
+     "Le client ne peut pas encore réaliser l’action demandée.",
+     "Le client doit choisir un autre canal de contact.",
+     "Le délai de retrait est forcément déjà dépassé.",
+     "Le point de retrait doit d’abord enregistrer une réclamation."
+    ],
+    "Une invitation au retrait suppose que le colis est disponible. Un message de suivi peut néanmoins être pertinent."
+   ],
+   [
+    "Après une relance téléphonique sans réponse, quelle trace inscrire dans le CRM ?",
+    [
+     "« 16 octobre, appel sans réponse ; nouvelle tentative prévue demain. »",
+     "« 16 octobre, client informé de la date limite de retrait. »",
+     "« 16 octobre, retrait accepté par le client ; dossier clos. »",
+     "« 16 octobre, le client préfère désormais les relances par SMS. »"
+    ],
+    "La traçabilité distingue la tentative, le résultat observé et la prochaine action. Un appel sans réponse ne prouve pas que le client est informé."
+   ],
+   [
+    "Un colis est disponible depuis le 19 juillet pour trois mois. À quoi correspond le 19 octobre dans la simulation ?",
+    [
+     "À l’échéance de retrait.",
+     "À la date estimée d’expédition.",
+     "À la date de préparation de commande.",
+     "Au premier jour de mise à disposition."
+    ],
+    "L’échéance termine le délai accordé. La mise à disposition est le point de départ du calcul."
+   ]
+  ]
+ },
+ {
+  "theme": "Réclamation et SAV",
+  "target": "cours-sav",
+  "items": [
+   [
+    "M. Juinel explique que l’appareil acheté il y a quatre jours ne charge plus. Quel terme décrit sa démarche ?",
+    [
+     "Une réclamation sur le fonctionnement d’un produit.",
+     "Une demande de suivi de commande.",
+     "Une relance pour retrait en magasin.",
+     "Une enquête après intervention."
+    ],
+    "Il signale un problème après achat et attend une prise en charge. C’est une réclamation."
+   ],
+   [
+    "Quelle reformulation montre que le conseiller a écouté les essais de M. Juinel ?",
+    [
+     "« La charge échoue aussi avec une autre prise et un autre chargeur, c’est bien cela ? »",
+     "« Vous souhaitez savoir quel chargeur acheter pour cet appareil, c’est bien cela ? »",
+     "« La batterie est définitivement hors service, c’est bien cela ? »",
+     "« Vous demandez le remboursement immédiat de l’appareil, c’est bien cela ? »"
+    ],
+    "La reformulation reprend les symptômes et les essais connus. La cause de la panne et la solution restent à établir."
+   ],
+   [
+    "Quel élément est un symptôme, utilisable avant expertise ?",
+    [
+     "Le voyant reste éteint quand l’appareil est branché.",
+     "La batterie présente un défaut de fabrication.",
+     "Le circuit de charge a été endommagé en usine.",
+     "Un composant interne doit être remplacé."
+    ],
+    "Le symptôme est observable. Les trois autres formulations sont des diagnostics ou des décisions techniques."
+   ],
+   [
+    "Le client présente sa facture. Que permet-elle de vérifier en premier ?",
+    [
+     "La date d’achat et la référence du produit vendu.",
+     "L’origine technique du défaut de charge.",
+     "La disponibilité immédiate d’un appareil de remplacement.",
+     "L’état de tous les accessoires rapportés."
+    ],
+    "La facture est un justificatif d’achat. L’examen du produit et la consultation du stock répondent à d’autres questions."
+   ],
+   [
+    "Quelle phrase exprime de l’empathie tout en faisant avancer le dossier ?",
+    [
+     "« Je comprends votre déception après quatre jours. Reprenons ce que vous avez constaté. »",
+     "« Je comprends votre déception. Je vais enregistrer que la batterie est défectueuse. »",
+     "« Je comprends votre déception. Le magasin accepte donc l’échange aujourd’hui. »",
+     "« Je comprends votre déception. Le chargeur d’origine est vraisemblablement en cause. »"
+    ],
+    "L’empathie reconnaît le vécu du client. Elle peut être suivie d’une vérification sans anticiper le diagnostic."
+   ],
+   [
+    "Quelle note aide le collègue du SAV à reprendre le dossier ?",
+    [
+     "« Charge impossible, deux essais signalés, justificatif présenté, contrôle à effectuer. »",
+     "« Client mécontent, solution à choisir à son prochain passage. »",
+     "« Batterie défectueuse, échange demandé », malgré l’absence de diagnostic.",
+     "« Appareil en panne », avec uniquement le prénom du conseiller."
+    ],
+    "Une fiche de suivi conserve les faits, les vérifications déjà faites et la suite attendue."
+   ]
+  ]
+ },
+ {
+  "theme": "Retour et décision",
+  "target": "cours-intersport",
+  "items": [
+   [
+    "Un client rapporte des chaussures et dit avoir mal aux pieds. Quelle question qualifie le motif du retour ?",
+    [
+     "« Dans quelles circonstances la douleur apparaît-elle, et qu’avez-vous remarqué sur les chaussures ? »",
+     "« Préférez-vous un avoir ou un remboursement ? »",
+     "« Quelle couleur choisiriez-vous si nous proposions un échange ? »",
+     "« Pourquoi souhaitez-vous changer de marque ? »"
+    ],
+    "Qualifier la demande exige de distinguer l’inconfort, l’usage et une éventuelle anomalie avant de choisir une solution."
+   ],
+   [
+    "Dans le cas Intersport, quelle paire de faits compare-t-on aux conditions du retour pour changement d’avis ?",
+    [
+     "L’achat du 15 juillet et les trois semaines de randonnée.",
+     "La carte de fidélité et l’adresse du client.",
+     "Le prix d’un modèle neuf et sa disponibilité.",
+     "Le poids des chaussures et leur pays de fabrication."
+    ],
+    "Le document du scénario fixe un délai et des conditions d’état. La date et l’usage sont directement pertinents."
+   ],
+   [
+    "Quelle solution correspond à un avoir ?",
+    [
+     "Une somme utilisable lors d’un prochain achat selon les conditions indiquées.",
+     "Le versement de la somme payée sur le moyen de paiement du client.",
+     "Le remplacement du produit par un autre article disponible.",
+     "La remise en état du produit rapporté."
+    ],
+    "Un avoir est un crédit d’achat. Le remboursement restitue l’argent et l’échange remplace le bien."
+   ],
+   [
+    "Quel acte correspond à un échange ?",
+    [
+     "Remettre une autre paire en remplacement de celle reprise.",
+     "Verser sur la carte la somme payée en caisse.",
+     "Émettre un bon d’achat valable six mois.",
+     "Envoyer la paire en atelier pour réparation."
+    ],
+    "L’échange conduit au remplacement du produit. Il se distingue de la réparation, de l’avoir et du remboursement."
+   ],
+   [
+    "M. Maurice signale aussi une couture qui se défait. Comment cette information change-t-elle l’analyse ?",
+    [
+     "Il faut examiner cette anomalie en plus de la demande de retour commercial.",
+     "La date d’achat suffit désormais à conclure le dossier.",
+     "Le défaut de fabrication peut être enregistré comme établi.",
+     "Les conditions d’un retour pour changement d’avis suffisent à trancher la question technique."
+    ],
+    "Une anomalie signalée appelle une vérification propre. Le motif et les faits déterminent la procédure adaptée."
+   ],
+   [
+    "Quel usage professionnel faire de la fiche technique des chaussures ?",
+    [
+     "Comparer les caractéristiques du modèle au terrain et à l’usage décrits.",
+     "En déduire avec certitude que le client a choisi une pointure trop petite.",
+     "Confirmer que la douleur est causée par la semelle rigide.",
+     "Autoriser automatiquement un échange vers un modèle plus souple."
+    ],
+    "La fiche produit permet de poser des questions précises. Elle ne détermine à elle seule ni la cause de la gêne ni la décision de retour."
+   ]
+  ]
+ },
+ {
+  "theme": "Satisfaction client",
+  "target": "cours-intersport",
+  "items": [
+   [
+    "Quelle question ouverte permet de comprendre l’expérience du client après le passage au SAV ?",
+    [
+     "« Comment s’est déroulée votre prise en charge ? »",
+     "« Avez-vous obtenu une réponse aujourd’hui ? »",
+     "« Préférez-vous être contacté par téléphone ou par courriel ? »",
+     "« Sur cinq, quelle note donnez-vous à l’accueil ? »"
+    ],
+    "Une question ouverte laisse le client choisir ses mots. Elle peut faire apparaître un motif inattendu."
+   ],
+   [
+    "Vous voulez vérifier un fait précis par une question fermée. Laquelle convient ?",
+    [
+     "« Avez-vous reçu le courriel de suivi annoncé ? »",
+     "« Comment décririez-vous le suivi de votre dossier ? »",
+     "« Que devrait contenir notre prochain message ? »",
+     "« Qu’avez-vous pensé du courriel reçu ? »"
+    ],
+    "Une réponse oui ou non permet de savoir si le message est parvenu au client. Les autres questions recueillent une appréciation ou une suggestion."
+   ],
+   [
+    "Quelle question à échelle est directement exploitable pour comparer la satisfaction sur le délai ?",
+    [
+     "« Sur une échelle de 1 (très insatisfait) à 5 (très satisfait), comment évaluez-vous le délai ? »",
+     "« Quel délai auriez-vous préféré pour cette réparation ? »",
+     "« À quelle date avez-vous déposé votre appareil ? »",
+     "« Combien de fois avez-vous appelé avant le retour de l’appareil ? »"
+    ],
+    "Une échelle graduée avec deux bornes explicites mesure ici un degré de satisfaction. Compter des appels mesure un autre phénomène."
+   ],
+   [
+    "Quelle formulation mesure la clarté des explications sans orienter la réponse ?",
+    [
+     "« Comment évaluez-vous la clarté des explications reçues ? »",
+     "« En quoi nos explications vous ont-elles rassuré ? »",
+     "« Qu’avez-vous apprécié dans nos explications très claires ? »",
+     "« Pourquoi nos explications vous ont-elles paru confuses ? »"
+    ],
+    "Une question neutre n’attribue au répondant aucune opinion préalable, positive ou négative."
+   ],
+   [
+    "Pourquoi scinder « Êtes-vous satisfait de l’accueil et du délai ? » en deux questions ?",
+    [
+     "Une réponse unique ne permet pas de savoir lequel des deux aspects améliorer.",
+     "Une question fermée doit toujours être suivie d’une question ouverte.",
+     "Le délai ne peut être étudié que dans la fiche de suivi technique.",
+     "L’accueil doit être évalué uniquement lors d’un entretien oral."
+    ],
+    "Un client peut apprécier l’accueil tout en jugeant l’attente excessive. Une dimension par question rend l’interprétation possible."
+   ],
+   [
+    "Huit clients sur dix saluent l’accueil, mais six disent avoir ignoré la suite de leur dossier. Quelle amélioration répond aux retours ?",
+    [
+     "Prévoir un message indiquant la prochaine étape et le délai du prochain contact.",
+     "Changer les formules de bienvenue au comptoir.",
+     "Raccourcir d’emblée le délai technique de toutes les réparations.",
+     "Remplacer les questions sur le suivi par une note globale."
+    ],
+    "Les commentaires portent sur l’information transmise. Ils justifient d’améliorer le suivi et permettent d’en contrôler ensuite l’effet."
+   ]
+  ]
+ }
 ];
 const crm=[
  ['448PT2','M. Lune','En acheminement · mise à jour à 8 h 40','Demain, date estimée'],
  ['45978','Mme Trin · réf. produit','Lit expédié · livraison à confirmer','Modification d’adresse à vérifier auprès du transporteur'],
  ['4AM68','Dumont','Pris en charge par La Poste','—'],['4BT54','Pestle','Au retrait depuis le 18 juillet','SMS'],['95NJ16','Delorm','En acheminement','—'],['27AJ50','Chail','Au retrait depuis le 3 septembre','—'],['49JR05','Kdot','En retour après absence','—'],['72DP49','Jouetu','Au retrait depuis le 16 septembre','—'],['70GO64','Fouti','Au retrait depuis le 19 juillet','Téléphone']
 ];
-let people=[],pairs=[],groups=[],assignment=[0,1,2,3,4],step='menu',note='',q=0,revealed=[false,false],votes=[Array(5).fill(''),Array(5).fill('')],oral=0;
+let people=[],pairs=[],groups=[],assignment=[0,1,2,3,4],step=location.hash==='#lexique-game'?'game':'menu',note='',oral=0;
 const key='1mcva-boulanger-seance-privee-v1';
 function save(){try{sessionStorage.setItem(key,JSON.stringify({people,pairs,groups,assignment}))}catch{}}
 try{const s=JSON.parse(sessionStorage.getItem(key));if(s&&Array.isArray(s.people)&&Array.isArray(s.pairs)&&Array.isArray(s.groups)&&Array.isArray(s.assignment)){({people,pairs,groups,assignment}=s)}}catch{}
@@ -64,7 +459,7 @@ function fit(roster,pairs,count){
  if(grade(left,a)+grade(right,b)<old-0.0001){buckets[a]=left;buckets[b]=right;improved=true}
  }}return buckets.map(b=>b.map(p=>p.id))
 }
-function menu(){return '<h1>Animer en classe entière</h1><p class="lead">Reprenez le dossier Boulanger là où vous l’avez laissé. À la fin de l’heure, chaque équipe jouera sa réponse au client et montrera ce qui la justifie.</p><div class="cards"><article class="band"><h2>Avant la projection</h2><p>Préparez les cinq tables sur le poste enseignant, projecteur coupé.</p>'+btn('private','Préparer mes îlots')+'</article><article class="band"><h2>En classe · 1 heure</h2><p>Un manuel et un stylo par élève. Affichez les tables, puis lancez la reprise.</p>'+btn('tables','Projeter la séance',true)+'</article></div>'}
+function menu(){return '<h1>Animer en classe entière</h1><p class="lead">Reprenez le dossier Boulanger là où vous l’avez laissé. À la fin de l’heure, chaque équipe jouera sa réponse au client et montrera ce qui la justifie.</p><div class="cards"><article class="band"><h2>Avant la projection</h2><p>Préparez les cinq tables sur le poste enseignant, projecteur coupé.</p>'+btn('private','Préparer mes îlots')+'</article><article class="band"><h2>En classe · 1 heure</h2><p>Un manuel et un stylo par élève. Affichez les tables, puis lancez la reprise.</p>'+btn('tables','Projeter la séance',true)+' '+btn('game','Lexique Game')+'</article></div>'}
 function prep(){
  const opts=people.map(p=>opt(p.id,p.n)).join('');
  const rows=people.map(p=>'<tr><th>'+esc(p.n)+'</th><td><input type="checkbox" aria-label="Présence de '+esc(p.n)+'" data-on="'+p.id+'" '+(p.on?'checked':'')+'></td><td><select aria-label="Équilibre pour '+esc(p.n)+'" data-g="'+p.id+'">'+[['','Non renseigné'],['f','Fille'],['m','Garçon']].map(([v,t])=>opt(v,t,p.g===v)).join('')+'</select></td><td><input aria-label="Peut lancer le travail : '+esc(p.n)+'" type="checkbox" data-lead="'+p.id+'" '+(p.lead?'checked':'')+'></td></tr>').join('');
@@ -74,9 +469,47 @@ function memberOpts(){return groups.map((g,i)=>g.map(id=>opt(id,'Table '+(i+1)+'
 function cards(showCase){return lists().map((g,i)=>'<article><h3>Table '+(i+1)+'</h3><p>'+g.map(id=>esc(name(id))).join(' · ')+'</p>'+(showCase?'<strong>'+cases[assignment[i]][0]+'</strong>':'')+'</article>').join('')}
 function wheel(){return '<div class="wheelbox"><div class="wheel" aria-hidden="true">✦</div><div><strong>Roulette des dossiers</strong><br>'+btn('draw','Lancer la roulette')+'</div></div>'}
 function tables(){return '<h1>Retrouvez votre îlot</h1><p>Manuel ouvert à votre dernière réponse. Dans chaque table, repérez une information à vérifier avant de parler au client.</p><div class="cards">'+cards(true)+'</div><div class="row">'+wheel()+btn('game','Lancer le Lexique Game',true)+'</div><p class="status" role="status">'+esc(note)+'</p>'}
+const formats = [6, 10, 20, 30];
+let round = null;
+
+function startGame(size) {
+  if (!formats.includes(size)) return;
+  const pools = topics.map(topic => shuffle(topic.items));
+  const keys = [];
+  for (let i = 0; i < size; i += 4) keys.push(...shuffle([0,1,2,3]));
+  const questions = [];
+  while (questions.length < size) {
+    for (const t of shuffle(topics.map((_, i) => i))) {
+      if (questions.length === size) break;
+      const [title, answers, why] = pools[t].pop();
+      const correct = keys[questions.length];
+      const choices = shuffle(answers.slice(1));
+      choices.splice(correct, 0, answers[0]);
+      questions.push({t, title, choices, correct, why, votes:Array(5).fill(''), revealed:false});
+    }
+  }
+  round = {questions, pos:0, finished:false};
+}
+function scoreboard() {
+  const counts = Array(5).fill(0);
+  let corrected = 0;
+  for (const item of round.questions) {
+    if (!item.revealed) continue;
+    corrected++;
+    item.votes.forEach((v, i) => { if (v === String(item.correct)) counts[i]++; });
+  }
+  return '<div class="scores">'+counts.map((n,i)=>'<div>Table '+(i+1)+'<br><strong>'+n+' / '+corrected+'</strong></div>').join('')+'</div>';
+}
 function game(){
- const [title,choices,ans,why]=quiz[q];const scores=Array.from({length:5},(_,i)=>votes.reduce((s,v,k)=>s+(revealed[k]&&v[i]===String(quiz[k][2])?1:0),0));
- return '<h1>Lexique Game</h1><p>Concertez-vous, puis votez A, B, C ou D. Un point par réponse juste.</p><div class="panel band"><span class="tag">Question '+(q+1)+' / 2</span><h2>'+title+'</h2><div class="choices">'+choices.map((s,i)=>'<div class="choice"><strong>'+'ABCD'[i]+'</strong> · '+s+'</div>').join('')+'</div><div class="row">'+votes[q].map((v,i)=>'<label>Table '+(i+1)+' <select data-vote="'+i+'" '+(revealed[q]?'disabled':'')+'>'+opt('','Vote',v==='')+[0,1,2,3].map(n=>opt(n,'ABCD'[n],v===String(n))).join('')+'</select></label>').join('')+'</div>'+(revealed[q]?'<div class="hint"><strong>Réponse '+'ABCD'[ans]+'.</strong> '+why+'</div><p>'+scores.map((s,i)=>'T'+(i+1)+' · '+s+' pt').join('　')+'</p>':btn('reveal','Révéler et corriger'))+'</div><div class="row">'+(q===0?btn('nextq','Question suivante'):btn('prevq','Question précédente'))+btn('work','Passer aux dossiers',true)+'</div>'
+  if (!round) return '<h1>Lexique Game</h1><p class="lead">Choisissez la longueur de la partie. Chaque îlot vote avant la correction.</p><div class="panel band"><h2>Combien de questions ?</h2><div class="actions">'+formats.map(n=>'<button class="primary" data-length="'+n+'">'+(n===6?'Réactivation':'Challenge')+' · '+n+' questions</button>').join('')+'</div><p>36 situations de suivi client. Chaque partie couvre les six thèmes, sans répétition.</p></div>';
+  const {questions,pos,finished} = round;
+  if (finished) return '<h1>Résultats du Lexique Game</h1><div class="panel band"><h2>'+questions.length+' questions corrigées</h2>'+scoreboard()+'</div><div class="actions">'+btn('reviewgame','Revoir les réponses')+btn('newgame','Nouvelle partie',true)+btn('work','Passer aux dossiers')+'</div>';
+  const item=questions[pos],topic=topics[item.t];
+  const choices=item.choices.map((choice,i)=>'<div class="choice"><strong>'+'ABCD'[i]+'</strong> · '+esc(choice)+'</div>').join('');
+  const votes=item.votes.map((vote,i)=>'<label>Table '+(i+1)+' <select data-vote="'+i+'" '+(item.revealed?'disabled':'')+'>'+opt('','Sans vote',vote==='')+[0,1,2,3].map(n=>opt(n,'ABCD'[n],vote===String(n))).join('')+'</select></label>').join('');
+  const correction=item.revealed?'<div class="hint" role="status"><strong>Réponse '+'ABCD'[item.correct]+'.</strong> '+esc(item.why)+' <a target="_blank" rel="noopener" href="index.html#'+topic.target+'">Revoir le cours</a></div>'+scoreboard():btn('reveal','Révéler et corriger',true);
+  const next=item.revealed?btn('nextq',pos+1===questions.length?'Afficher les résultats':'Question suivante',true):'';
+  return '<h1>Lexique Game</h1><div class="panel band"><span class="tag">Question '+(pos+1)+' / '+questions.length+' · '+esc(topic.theme)+'</span><h2>'+esc(item.title)+'</h2><div class="choices">'+choices+'</div><div class="row">'+votes+'</div>'+correction+'</div><div class="actions">'+(pos?btn('prevq','Question précédente'):'')+next+btn('newgame','Changer de format')+'</div>';
 }
 function crmView(){return '<div class="wrap"><table><thead><tr><th>Référence</th><th>Client</th><th>Dernier état</th><th>Précision</th></tr></thead><tbody>'+crm.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
 function work(){return '<h1>Préparez votre réponse</h1>'+clockBox(30)+'<p>Repérez deux faits. Améliorez votre réponse dans le manuel. Réservez les cinq dernières minutes pour répéter.</p><div class="wrap"><table><thead><tr><th>Îlot</th><th>Dossier et pages</th><th>À faire</th><th>À présenter</th></tr></thead><tbody>'+assignment.map((c,i)=>'<tr><th>'+(i+1)+'</th><td><b>'+cases[c][0]+'</b><br>'+cases[c][1]+'</td><td>'+cases[c][2]+'</td><td>'+cases[c][3]+'</td></tr>').join('')+'</tbody></table></div><details><summary>Consulter le CRM simulé ensemble</summary>'+crmView()+'</details><details><summary>Indices et cours</summary>'+assignment.map((c,i)=>'<details><summary>Table '+(i+1)+' · '+cases[c][0]+'</summary>'+['Indice 1','Indice 2','Rappel de cours'].map((s,j)=>'<details><summary>'+s+'</summary>'+cases[c][5+j]+'</details>').join('')+'</details>').join('')+'</details>'+btn('oral','Commencer les restitutions',true)}
@@ -86,7 +519,7 @@ function tick(){const t=by('clock');if(!t)return;if(end)left=Math.max(0,Math.cei
 function clockBox(minutes){return '<div class="row"><span class="clock" id="clock"></span><button id="toggle" data-act="timer">Démarrer les '+minutes+' minutes</button>'+btn('reset','Réinitialiser')+'<span role="status" id="timerNote"></span></div>'}
 function orals(){const c=cases[assignment[oral]];return '<h1>Restitutions</h1><p>Pour chaque équipe : présentez la demande, jouez la réponse, puis montrez votre preuve.</p><div class="row">'+assignment.map((_,i)=>'<button data-oral="'+i+'" aria-pressed="'+(oral===i)+'">Îlot '+(i+1)+'</button>').join('')+'</div><div class="panel band"><span class="tag">Îlot '+(oral+1)+' · '+c[1]+'</span><h2>'+c[0]+'</h2><p>'+c[3]+'</p><p><b>Relance du client</b> · '+c[4]+'</p><p>Public : quelle information justifie la réponse ?</p><span class="clock" id="clock"></span><div class="row"><button id="toggle" data-act="timer">Démarrer les 3 minutes</button>'+btn('reset','Remettre à 3 minutes')+'</div><p role="status" id="timerNote"></p></div>'+btn('end','Synthèse individuelle',true)}
 function closing(){return '<h1>Une phrase à améliorer</h1><div class="night"><h2>« La livraison est prévue vendredi. Est-ce certain ? »</h2><p>Dans votre manuel p. 115, répondez au client en deux phrases. Précisez le fait connu et la vérification qui reste à faire.</p></div><p>Reprenez ensuite une formulation de votre dossier et améliorez-la à partir d’une preuve.</p>'+btn('tables','Revoir les tables')}
-const periods={tables:"0–5 min · Reprise du dossier",game:"5–10 min · Réactivation en équipe",work:"10–40 min · Production dans le manuel",oral:"40–55 min · Cinq passages",end:"55–60 min · Synthèse et transfert"};
+const periods={tables:"0–5 min · Reprise du dossier",game:"Vocabulaire professionnel · Jeu en équipes",work:"10–40 min · Production dans le manuel",oral:"40–55 min · Cinq passages",end:"55–60 min · Synthèse et transfert"};
 const screens={menu,private:prep,tables,game,work,oral:orals,end:closing};
 function render(){
  const show=['tables','game','work','oral','end'].includes(step);
@@ -97,7 +530,11 @@ function go(s){stop();step=s;note='';if(s==='oral')left=180;if(s==='work')left=1
 function changePlan(){groups=[];save()}
 app.addEventListener('change',e=>{
  const d=e.target.dataset,v=e.target.value;
- if(d.vote!==undefined){votes[q][Number(d.vote)]=v;return}
+ if(d.vote!==undefined){
+  const item=round?.questions[round.pos];
+  if(item && !item.revealed && ['','0','1','2','3'].includes(v)) item.votes[Number(d.vote)]=v;
+  return
+ }
  for(const key of ['on','g','lead'])if(d[key]!==undefined){const p=people.find(x=>x.id===Number(d[key]));p[key]=key==='g'?v:e.target.checked;changePlan();note='Présences ou critères actualisés. Recomposez les tables.';render();return}
 });
 app.addEventListener('click',e=>{
@@ -113,8 +550,15 @@ app.addEventListener('click',e=>{
  if(act==='build'){if(cohort().length<5)note='Il faut au moins cinq présents pour ouvrir les cinq tables.';else{const plan=fit(cohort(),pairs,5);if(plan){groups=plan;save();note='Tables prêtes. Les séparations sont respectées.'}else note='Aucune répartition trouvée avec ces effectifs et séparations. Vérifiez les contraintes ou relancez le calcul.'}}
  if(act==='swap'){const a=+by('swapA').value,b=+by('swapB').value;const x=groups.find(g=>g.includes(a)),y=groups.find(g=>g.includes(b));if(x===y)note='Choisissez deux élèves de tables différentes.';else{const plan=groups.map(g=>g.map(id=>id===a?b:id===b?a:id));if(plan.some(g=>pairs.some(([l,r])=>g.includes(l)&&g.includes(r))))note='Échange impossible : une séparation ne serait plus respectée.';else{groups=plan;save();note='Échange effectué.'}}}
  if(act==='draw'){const w=app.querySelector('.wheel');b.disabled=true;w.classList.add('spinning');setTimeout(()=>{if(!w.isConnected)return;assignment=shuffle(assignment);save();note='Dossiers attribués. Chaque îlot reçoit une situation différente.';render()},700);return}
- if(act==='reveal')revealed[q]=true;
- if(act==='nextq')q=1;if(act==='prevq')q=0;
+ if(b.dataset.length) startGame(Number(b.dataset.length));
+ if(act==='reveal') round.questions[round.pos].revealed=true;
+ if(act==='nextq' && round.questions[round.pos].revealed){
+   if(round.pos===round.questions.length-1) round.finished=true;
+   else round.pos++;
+ }
+ if(act==='prevq' && round.pos>0) round.pos--;
+ if(act==='reviewgame'){round.finished=false;round.pos=0}
+ if(act==='newgame' && (round.questions.every(item=>item.revealed) || confirm('Quitter cette partie et remettre les scores à zéro ?'))) round=null;
  if(act==='timer'){if(end){tick();stop();b.textContent='Reprendre'}else{end=Date.now()+left*1000;timer=setInterval(tick,200);b.textContent='Pause';tick()}return}
  if(act==='reset'){stop();left=step==='work'?1800:180}
  render()
