@@ -541,9 +541,9 @@ function setCue(next){
  box.hidden=!cue || muted;
  if(box.hidden)return;
  const [id,title]=tracks[cue];
- const limit=cue==='opening'?'&amp;start=18&amp;end=33':'';
+ const startTime=cue==='opening'?'&amp;start=18':'';
  const link=cue==='opening'?'https://youtu.be/XnAK78RyKpc?t=18':'https://www.youtube.com/watch?v='+id;
- box.innerHTML='<iframe width="356" height="201" title="'+title+'" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&amp;playsinline=1'+limit+'"></iframe><div><b>'+title+'</b><small>Si la lecture est bloquée, utilisez ▶ sur la vidéo.</small><small><a target="_blank" rel="noopener" href="'+link+'">Ouvrir le clip sur YouTube</a></small></div>';
+ box.innerHTML='<iframe width="356" height="201" title="'+title+'" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&amp;playsinline=1'+startTime+'"></iframe><div><b>'+title+'</b><small>Si la lecture est bloquée, utilisez ▶ sur la vidéo.</small><small><a target="_blank" rel="noopener" href="'+link+'">Ouvrir le clip sur YouTube</a></small></div>';
 }
 by('soundToggle').onclick=()=>{
  muted=!muted;
@@ -619,7 +619,6 @@ app.addEventListener('click',e=>{
  if(act==='draw'){const w=app.querySelector('.wheel');b.disabled=true;w.classList.add('spinning');setTimeout(()=>{if(!w.isConnected)return;assignment=jobs(teamCount(),true);save();note='Dossiers attribués aux îlots.';render()},700);return}
  if(b.dataset.length && formats.includes(Number(b.dataset.length))){startGame(Number(b.dataset.length));setCue('opening');window.scrollTo(0,0)}
  if(act==='reveal'){
-   if(cue==='opening')setCue(null);
    const item=round.questions[round.pos];
    if(!item.revealed){
      item.votes.forEach((v,i)=>{if(v===String(item.correct))totals[i]++});
