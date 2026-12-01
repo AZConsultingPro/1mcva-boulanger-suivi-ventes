@@ -527,7 +527,7 @@ function standings(podium=false){
  const effects=podium&&best>0?'<div class="sparks" aria-hidden="true">'+Array.from({length:18},(_,i)=>'<i style="--x:'+Math.round(140*Math.cos(i*Math.PI/9))+'px;--y:'+Math.round(105*Math.sin(i*Math.PI/9))+'px;--h:'+20*i+'"></i>').join('')+'</div>':'';
  return '<section class="'+(podium?'podium':'league')+'">'+effects+'<h2>'+(podium?winner:'Classement du championnat')+'</h2><p>'+marked+' question'+(marked===1?'':'s')+' corrigée'+(marked===1?'':'s')+' · 1 point par bonne réponse</p><ol class="ranks">'+ranked.map((t,i)=>'<li><span>'+ (ranked.findIndex(a=>a.points===t.points)+1) +'. Îlot '+(t.id+1)+'</span> <b>'+t.points+' pts</b></li>').join('')+'</ol>'+'</section>';
 }
-const tracks={opening:['Kro7647lIV8','Hymne de la Ligue des champions · piano, Jane'],win:['04854XqcfCY','Queen · We Are the Champions']};
+const tracks={opening:['XnAK78RyKpc','Hymne de la Ligue des champions'],win:['04854XqcfCY','Queen · We Are the Champions']};
 const soundKey='boulanger.lexique.muet';
 let muted=false, cue=null;
 try { muted=localStorage.getItem(soundKey)==='1'; } catch {}
@@ -541,8 +541,9 @@ function setCue(next){
  box.hidden=!cue || muted;
  if(box.hidden)return;
  const [id,title]=tracks[cue];
- const limit=cue==='opening'?'&amp;end=15':'';
- box.innerHTML='<iframe width="356" height="201" title="'+title+'" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&amp;playsinline=1'+limit+'"></iframe><div><b>'+title+'</b><small>Si la lecture est bloquée, utilisez ▶ sur la vidéo.</small><small><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+id+'">Ouvrir le clip sur YouTube</a></small></div>';
+ const limit=cue==='opening'?'&amp;start=18&amp;end=33':'';
+ const link=cue==='opening'?'https://youtu.be/XnAK78RyKpc?t=18':'https://www.youtube.com/watch?v='+id;
+ box.innerHTML='<iframe width="356" height="201" title="'+title+'" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&amp;playsinline=1'+limit+'"></iframe><div><b>'+title+'</b><small>Si la lecture est bloquée, utilisez ▶ sur la vidéo.</small><small><a target="_blank" rel="noopener" href="'+link+'">Ouvrir le clip sur YouTube</a></small></div>';
 }
 by('soundToggle').onclick=()=>{
  muted=!muted;
