@@ -48,6 +48,39 @@ main.playing .vote button{min-width:36px;font-size:21px;padding:4px}
 main.playing .option{font-size:23px}
 #view .option .badge{flex-shrink:0}
 #view .stack .row{flex-wrap:wrap}
+/* Les blocs conservent leur hauteur. L’ajustement se fait sur le panneau entier. */
+.hero button:not(.hot){color:#082755}
+#view>.grid:not(.fill),#view>.votes,#view>.bottom,#view>.between,#view>.answer,#view>.strip{flex-shrink:0}
+#view>.grid:not(.fill){min-height:min-content}
+#view>.grid.fill{grid-template-rows:repeat(2,minmax(min-content,1fr))!important}
+#view .mission{border-radius:15px}
+#view table th,#view table td{white-space:nowrap;padding:9px 10px;font-size:22px}
+#view table th:first-child{padding-left:13px}
+#view .option{min-height:68px;padding:10px 15px}
+#view .answer{padding:10px 17px;font-size:22px}
+#view .clause{padding:13px 16px;gap:6px}
+#view .clause p{font-size:23px}
+#view .clause h3{font-size:25px}
+#view .qa{font-size:34px}
+#view:has(.votes){gap:10px}
+#view:has(.clause){gap:10px}
+#view:has(.clause) .between h1{font-size:38px}
+#view .ticket hr{margin:4px 0}
+#view .ticket p{margin:0;font-size:24px}
+#view .ticket{gap:9px}
+#view .votes .vote{min-height:56px;padding:6px 10px}
+#view .votes .vote .bonus{min-height:41px}
+#view:has(.votes) .bottom .award{max-width:980px}
+#view:has(.votes) .bottom{gap:8px}
+#view .tight{font-size:20px}
+#view .proof{padding:10px 15px}
+#view .proof b{margin-right:10px}
+#view .proof br{display:none}
+#view>.panel.fill{min-height:min-content}
+#view .mission small{font-size:19px}
+#view .mission .pill{white-space:nowrap}
+#view .mission b{font-size:25px}
+#view .mission div{line-height:1.16}
 </style></head>
 <body><div id="board"><header id="head"></header><main id="main"></main><footer id="foot"></footer><div id="music" hidden></div><div id="party"></div></div><dialog id="pop"></dialog>
 <script>
@@ -627,8 +660,8 @@ function head(){return `<div class="brand"><span>INTER</span>SPORT<small>${db.da
 <div class="row">${btn('Carte TEAM','rules')}${btn('Lexique','words')}${btn('Îlots · '+db.n,db.teams.length?'table':'groups')}${btn('Pilotage','pilot')}${btn(db.muted?'Son coupé':'Son actif','mute','','title="Musique du jeu"')}${btn('⛶','full','','aria-label="Plein écran"')}</div>`}
 function adapt(){
  const view=$('view');if(!view||!view.querySelectorAll)return;
- const test=()=>{let base=view.getBoundingClientRect();return [...view.querySelectorAll('.bottom,.panel,.vote,.option,.mission,.hero,.stack,h1')].some(el=>el.getBoundingClientRect().bottom>base.bottom+3||el.scrollHeight>el.offsetHeight+3||el.scrollWidth>el.offsetWidth+3)};
- for(let n=1; n<=6 && test();n++){view.style.zoom=String(1-n*.04)}
+ const test=()=>{let base=view.getBoundingClientRect();return view.scrollHeight>view.clientHeight+3||[...view.querySelectorAll('.grid,.bottom,.panel,.vote,.option,.mission,.hero,.stack,h1')].some(el=>el.getBoundingClientRect().bottom>base.bottom+3||el.scrollHeight>el.offsetHeight+3||el.scrollWidth>el.offsetWidth+3)};
+ for(let n=1; n<=8 && test();n++){view.style.zoom=String(1-n*.04)}
 }
 function stagesNav(){return `<div class="stages">${stages.map((v,i)=>btn(`<span class="badge">${db.votes[s*6+i]?.open?'✓':i+1}</span><div>${v}<small>${ranges[i]} min</small></div>`,'k:'+i,(k===i?'on ':'')+(db.votes[6*s+i]?.open?'passed':''))).join('')}<div class="timer"><b id="clock"></b>${btn('▶','start','','id="run" aria-label="Démarrer ou suspendre le chrono"')}${btn('↺','time','','aria-label="Réinitialiser le chrono"')}</div></div>`}
 function openPop(title,html,tag=''){popup=tag;$('pop').innerHTML=`<div class="between cap"><h2>${title}</h2>${btn('Fermer ×','close')}</div><div class="inside">${html}</div>`;if(!$('pop').open)$('pop').showModal();$('pop').scrollTop=0}
@@ -661,7 +694,7 @@ function draw(){
 const card=(title,copy,extra='')=>`<article class="panel stack ${extra}"><h2>${title}</h2><p>${copy}</p></article>`;
 function stageView(){
  let content=[intro,method,board,orals,synthesis,transfer][k](),v=db.votes[6*s+k],extra= k===2||k===3?btn('Les 6 missions','roles'):'';
- return content+`<div class="bottom"><div class="row">${btn(s?'Le sac':'Les chaussures','case')}${s?btn('10 avis','data'):btn('Méthode 15','survey')}${extra}</div><strong>${[ 'Votez avant de trancher.','Citez la clause et le fait qui va avec.','Préparez vos répliques, manuel ouvert.','À chaque passage, une preuve par prise de parole.','Gardez la trace du comité.','Réinvestissez la méthode sur un cas inédit.'][k]}</strong><div class="row">${btn((v?.open?'Revoir le vote ':'Voter · question ')+(k+1)+'/6 →','vote',v?.open?'primary':'hot')}${v?.open?btn(k===5?(s?'Podium':'Séance 2 →'):'Suite →','next','primary'):''}</div></div>`
+ return content+`<div class="bottom"><div class="row">${btn(s?'Le sac':'Les chaussures','case')}${s?btn('10 avis','data'):btn('Méthode 15','survey')}${extra}</div><strong>${[ 'Votez avant de trancher.','Citez le fait et la clause applicable.','Préparez vos répliques.','Une preuve par intervention.','Gardez la trace du comité.','Réinvestissez la méthode sur un cas inédit.'][k]}</strong><div class="row">${btn((v?.open?'Revoir le vote ':'Voter · question ')+(k+1)+'/6 →','vote',v?.open?'primary':'hot')}${v?.open?btn(k===5?(s?'Podium':'Séance 2 →'):'Suite →','next','primary'):''}</div></div>`
 }
 function intro(){return `<section class="hero fill"><div class="copy stack spread"><span class="flag">${s?'Séance 2 · Cas complémentaire fictif':'Séance 1 · Scénario 6, p. 117 et 118'}</span><h1>${s?'Dernier jour.<br>Ticket perdu.':'« Avec ma carte, j’ai 100 jours, non ? »'}</h1>
 <p>${s?'Mme Legrand veut rendre un sac neuf acheté le 24 mai. Le 1ᵉʳ septembre, un collègue refuse sans ticket. Un autre accepte sur la foi de la carte.':'Vous travaillez au rayon randonnée de Coutances. M. Maurice revient le 1ᵉʳ septembre. Il a mal aux pieds et demande le remboursement de ses chaussures.'}</p>
@@ -672,12 +705,12 @@ function story(){
  if(!s)return `<div class="grid three">${facts.map(f=>card(...f)).join('')}</div><p>Le manuel indique l’achat du 15 juillet, les trois semaines de marche et la visite du 1ᵉʳ septembre. Dans la mise en situation, le client demande à être remboursé, présente son ticket et sa carte. Les semelles portent des marques d’usure.</p><p><b>Question du vendeur</b> · Le délai suffit-il à lui seul ? Quels éléments faut-il examiner ?</p>`;
  return `<div class="grid three">${card('24 mai','Mme Legrand achète à Coutances un sac de 30 litres. Son numéro TEAM est vérifié.')+card('1ᵉʳ septembre','Le sac est neuf, complet, avec son étiquette et son emballage. La cliente demande un remboursement.')+card('Au comptoir','Elle a perdu le ticket. Un collègue propose de refuser. Un autre accepterait sur la seule foi de la carte.')}</div><div class="strip">Du 25 au 31 mai, 7 jours. Puis juin, juillet, août et le 1ᵉʳ septembre. À quel jour en est-on ?</div>${db.votes[6]?.open||k>=1?proof:'<p>Faites voter la classe sur la pièce à vérifier. Le document suivant apparaît à l’étape Méthode.</p>'}`
 }
-const proof='<div class="answer"><b>Nouvelle pièce · facture originale présentée</b><br>Magasin de Coutances · 24 mai · Sac de randonnée 30 L · Réf. SAC-30 · 59,99 €. Les références concordent et le contrôle du produit est conforme. Données simulées.</div>';
-function method(){return `<div class="between"><h1>${s?'La cliente retrouve sa facture. Et maintenant ?':'La carte change-t-elle toutes les règles ?'}</h1>${btn('Source et précisions','rules')}</div>${s?proof:''}${clauseGrid()}<div class="between"><b>${s?'7 + 30 + 31 + 31 + 1 = 100 jours. Quelle décision justifier ?':'Lisez A à F. Retrouvez le profil p. 118, puis confrontez-le à la p. 117.'}</b>${links(s?['Indicateur','Verbatim']:['Fidélisation','Justificatif'])}</div><small>Fiche pédagogique adaptée des CGV magasin Intersport, art. 6 et 9. Les lettres repèrent les extraits reformulés.</small>`}
+const proof='<div class="answer proof"><b>Facture originale retrouvée</b><br>Coutances · 24 mai · Sac 30 L · 59,99 €. Référence et état vérifiés. Simulation.</div>';
+function method(){return `<div class="between"><h1>${s?'Une facture suffit-elle au 100ᵉ jour ?':'La carte change-t-elle toutes les règles ?'}</h1>${btn('Source et précisions','rules')}</div>${s?proof:''}${clauseGrid()}<div class="between"><b>${s?'7 + 30 + 31 + 31 + 1 = 100 jours. Quelle décision justifier ?':'Lisez A à F. Retrouvez le profil p. 118, puis confrontez-le à la p. 117.'}</b>${links(s?['Indicateur','Verbatim']:['Fidélisation','Justificatif'])}</div><small>Fiche pédagogique adaptée des CGV magasin Intersport, art. 6 et 9. Les lettres repèrent les extraits reformulés.</small>`}
 function survey(){openPop('Méthode 15 · Créer l’enquête, p. 288',`<div class="grid three">${card('1 · Cibler','Que cherchez-vous à comprendre après le passage au comptoir ? Précisez l’objectif en une phrase.')+card('2 · Interroger','Une seule idée par question. Commencez par une note avec deux bornes, puis un choix oui / non et une question libre.')+card('3 · Inviter','Objet clair, visite rappelée, objectif, durée et lien fictif. Laissez le client libre de répondre. Remerciez et signez.')}</div>${links(['Question neutre','Échelle','Question ouverte','Question fermée'])}<p>Testez la formulation sur un camarade. Peut-il répondre sans se sentir obligé de donner un avis positif ?</p>`)}
-function dataTable(){return `<table><tr><th>Avis simulé</th>${arr(10,i=>`<th>${i?'Nº '+(i+1):'M. Maurice'}</th>`).join('')}</tr><tr><th>Écoute / 5</th>${[4,5,4,3,5,4,4,2,5,4].map(v=>'<td>'+v+'</td>').join('')}</tr><tr><th>Suite claire ?</th>${[0,1,0,0,1,0,1,0,1,0].map(v=>'<td>'+(v?'Oui':'Non')+'</td>').join('')}</tr></table>`}
+function dataTable(){return `<table><tr><th>Avis simulé</th>${arr(10,i=>`<th>${i?'' + (i+1):'M. Maurice'}</th>`).join('')}</tr><tr><th>Écoute / 5</th>${[4,5,4,3,5,4,4,2,5,4].map(v=>'<td>'+v+'</td>').join('')}</tr><tr><th>Suite claire ?</th>${[0,1,0,0,1,0,1,0,1,0].map(v=>'<td>'+(v?'Oui':'Non')+'</td>').join('')}</tr></table>`}
 function showData(){openPop('Mesurer la satisfaction · 10 réponses fictives',dataTable()+`<p><b>Convention de l’enquête</b> · Pour l’écoute, compter uniquement 4 et 5 comme avis positifs. Pour la clarté, compter les « Oui ». Dix réponses valides à chaque question.</p><div class="grid two">${card('M. Maurice · 4/5','« On m’a bien écouté, mais est-ce que je dois revenir avec mes chaussures ? »')+card('Réponse 7 · 4/5','« On m’a dit quel jour revenir et quel document apporter. »')}</div>${links(['Taux de satisfaction','Point de pourcentage','Verbatim'])}<small>Simulation de classe bâtie sur les trois questions types, indépendante des formulations retenues en séance 1.</small>`)}
-function missionCards(compact=false){return `<div class="grid three fill" style="grid-template-rows:1fr 1fr">${arr(6,i=>{let r=role(i),a=missions[s][r];return `<button data-a="mission:${r}" class="panel mission ${i>=3?'review':''}" style="${compact?'font-size:21px;padding:11px 15px;gap:6px':''}"><div class="between"><b style="${compact?'font-size:23px':''}">${a[0]}</b><span class="pill">Îlot ${labels(r)}</span></div><div>${a[1]}</div><small>${a[2]} ↗</small></button>`}).join('')}</div>`}
+function missionCards(compact=false){return `<div class="grid three fill" style="grid-template-rows:1fr 1fr">${arr(6,i=>{let r=role(i),a=missions[s][r];return `<button data-a="mission:${r}" class="panel mission ${i>=3?'review':''}" style="${compact?'font-size:21px;padding:11px 15px;gap:6px':''}"><div class="between"><b style="${compact?'font-size:23px':''}">${a[0]}</b><span class="pill">Îlot ${labels(r)}</span></div><div>${a[1]}</div><small>${a[2]}</small></button>`}).join('')}</div>`}
 function board(){return `<div class="between"><h2>16 min de préparation · 2 min de vote</h2><b>En haut, les orateurs. En bas, leurs contradicteurs.</b></div>${missionCards(!!s)}${s?`<div class="grid" style="grid-template-columns:1.55fr 1fr">${dataTable()}<div class="panel small" style="padding:12px 16px"><b>4 ou 5 = avis positif · 10 avis fictifs</b><p>M. Maurice « On m’a bien écouté, mais est-ce que je dois revenir avec mes chaussures ? »</p><p>Sac neuf · J+100 · TEAM et facture vérifiées.</p></div></div>`:'<div class="strip"><b>5 min</b> Repérez les preuves. <b>6 min</b> Préparez vos phrases. <b>5 min</b> Répétez à tour de rôle.</div>'}`}
 function mission(r){let x=missions[s][r];openPop('Îlot '+labels(r)+' · '+x[0],`<div class="panel"><h2>${x[1]}</h2><p>${x[2]}</p></div><p><b>Répartissez les cinq gestes dans l’ordre du tour de parole.</b> Si vous êtes quatre, le dernier réunit les deux derniers gestes. Si vous êtes plus nombreux, partagez une justification.</p><div class="row wrap">${x[3].split('|').map((v,i)=>`<span class="pill">${i+1} · ${v}</span>`).join('')}</div><details><summary>Indice 1 · Où chercher ?</summary>${x[4]}</details><details><summary>Indice 2 · Comment vérifier ?</summary>${x[5]}</details><div class="row">${btn('Carte TEAM','rules')+btn(s?'Résultats':'Enquête',s?'data':'survey')+btn('Voir les 6 missions','roles')}</div>`)}
 
